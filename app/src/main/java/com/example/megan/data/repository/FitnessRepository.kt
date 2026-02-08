@@ -34,22 +34,11 @@ class FitnessRepository(
     suspend fun getNutritionById(id: Long) = nutritionDao.getNutritionById(id)
 
     // Statistics
-    fun getWeeklyWorkoutCalories(): Flow<Int?> {
-        val now = Date().time
-        val weekAgo = now - (7 * 24 * 60 * 60 * 1000)
-        return workoutDao.getCaloriesBetweenDates(weekAgo, now)
-    }
 
     fun getWeeklyNutritionCalories(): Flow<Int?> {
         val now = Date().time
         val weekAgo = now - (7 * 24 * 60 * 60 * 1000)
         return nutritionDao.getCaloriesBetweenDates(weekAgo, now)
-    }
-
-    fun getAverageWorkoutDuration(): Flow<Double?> {
-        val now = Date().time
-        val weekAgo = now - (7 * 24 * 60 * 60 * 1000)
-        return workoutDao.getAverageDurationBetweenDates(weekAgo, now)
     }
 
     fun getAverageNutritionCalories(): Flow<Double?> {

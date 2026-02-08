@@ -20,10 +20,4 @@ interface WorkoutDao {
 
     @Query("SELECT * FROM workouts WHERE id = :id")
     suspend fun getWorkoutById(id: Long): WorkoutEntity?
-
-    @Query("SELECT SUM(calories) FROM workouts WHERE date >= :startDate AND date <= :endDate")
-    fun getCaloriesBetweenDates(startDate: Long, endDate: Long): Flow<Int?>
-
-    @Query("SELECT AVG(duration) FROM workouts WHERE date >= :startDate AND date <= :endDate")
-    fun getAverageDurationBetweenDates(startDate: Long, endDate: Long): Flow<Double?>
 }

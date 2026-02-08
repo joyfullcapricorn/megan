@@ -4,19 +4,22 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.megan.data.database.dao.ExerciseDao
 import com.example.megan.data.database.dao.NutritionDao
 import com.example.megan.data.database.dao.WorkoutDao
+import com.example.megan.data.database.entities.ExerciseEntity
 import com.example.megan.data.database.entities.NutritionEntity
 import com.example.megan.data.database.entities.WorkoutEntity
 
 @Database(
-    entities = [WorkoutEntity::class, NutritionEntity::class],
-    version = 1,
+    entities = [WorkoutEntity::class, NutritionEntity::class, ExerciseEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun workoutDao(): WorkoutDao
     abstract fun nutritionDao(): NutritionDao
+    abstract fun exerciseDao(): ExerciseDao
 
     companion object {
         @Volatile
@@ -28,7 +31,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "fitness_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration(true)
+                    .build()
                 INSTANCE = instance
                 instance
             }

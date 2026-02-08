@@ -48,8 +48,8 @@ fun AppNavigation() {
             WorkoutAddScreen(
                 viewModel = viewModel,
                 onBackClick = { navController.popBackStack() },
-                onSaveClick = { type, duration, calories, notes ->
-                    viewModel.addWorkout(type, duration, calories, notes)
+                onSaveClick = { type, notes ->
+                    viewModel.addWorkout(type, notes)
                     navController.popBackStack()
                 }
             )

@@ -25,12 +25,10 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
     // Workout functions
     fun getAllWorkouts(): Flow<List<WorkoutEntity>> = repository.getAllWorkouts()
 
-    fun addWorkout(type: String, duration: Int, calories: Int, notes: String = "") {
+    fun addWorkout(name: String, notes: String = "") {
         viewModelScope.launch {
             val workout = WorkoutEntity(
-                type = type,
-                duration = duration,
-                calories = calories,
+                name = name,
                 notes = notes
             )
             repository.insertWorkout(workout)
@@ -79,8 +77,6 @@ class FitnessViewModel(application: Application) : AndroidViewModel(application)
     }
 
     // Statistics
-    fun getWeeklyWorkoutCalories() = repository.getWeeklyWorkoutCalories()
     fun getWeeklyNutritionCalories() = repository.getWeeklyNutritionCalories()
-    fun getAverageWorkoutDuration() = repository.getAverageWorkoutDuration()
     fun getAverageNutritionCalories() = repository.getAverageNutritionCalories()
 }

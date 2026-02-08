@@ -18,11 +18,9 @@ import com.example.megan.viewmodel.FitnessViewModel
 fun WorkoutAddScreen(
     viewModel: FitnessViewModel,
     onBackClick: () -> Unit,
-    onSaveClick: (String, Int, Int, String) -> Unit
+    onSaveClick: (String, String) -> Unit
 ) {
     var type by remember { mutableStateOf("") }
-    var duration by remember { mutableStateOf("") }
-    var calories by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
 
     Scaffold(
@@ -53,27 +51,6 @@ fun WorkoutAddScreen(
                 singleLine = true
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                OutlinedTextField(
-                    value = duration,
-                    onValueChange = { duration = it },
-                    label = { Text("Durée (min)") },
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-                )
-
-                OutlinedTextField(
-                    value = calories,
-                    onValueChange = { calories = it },
-                    label = { Text("Calories") },
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-                )
-            }
-
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
@@ -86,12 +63,9 @@ fun WorkoutAddScreen(
 
             Button(
                 onClick = {
-                    val durationInt = duration.toIntOrNull() ?: 0
-                    val caloriesInt = calories.toIntOrNull() ?: 0
 
-                    if (type.isNotBlank() && duration.isNotBlank() && calories.isNotBlank()
-                        && durationInt > 0 && caloriesInt > 0) {
-                        onSaveClick(type, durationInt, caloriesInt, notes)
+                    if (type.isNotBlank()) {
+                        onSaveClick(type, notes)
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

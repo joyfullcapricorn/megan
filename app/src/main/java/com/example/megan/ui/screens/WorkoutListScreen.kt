@@ -99,21 +99,12 @@ fun WorkoutCard(workout: com.example.megan.data.database.entities.WorkoutEntity)
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    workout.type,
+                    workout.name,
                     style = MaterialTheme.typography.titleLarge
-                )
-                Text(
-                    workout.duration.toString() + " min",
-                    style = MaterialTheme.typography.bodyMedium
                 )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                "Calories: ${workout.calories} kcal",
-                style = MaterialTheme.typography.bodyMedium
-            )
 
             if (workout.notes.isNotBlank()) {
                 Spacer(modifier = Modifier.height(4.dp))
